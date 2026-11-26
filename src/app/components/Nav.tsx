@@ -50,12 +50,14 @@ export function Nav() {
         <nav className="flex items-center gap-6">
           {link('/#work', 'Work')}
           {link('/about', 'About')}
-          <a href={`mailto:${site.email}`} className="link-draw text-[14px] text-muted transition-colors hover:text-fg">
+          <a href={site.email ? `mailto:${site.email}` : site.socials[0]?.href ?? '/#contact'} className="link-draw text-[14px] text-muted transition-colors hover:text-fg">
             Contact
           </a>
-          <span className="hidden text-[13px] tabular-nums text-faint sm:inline">
-            {site.location} {time}
-          </span>
+          {site.location && (
+            <span className="hidden text-[13px] tabular-nums text-faint sm:inline">
+              {site.location} {time}
+            </span>
+          )}
         </nav>
       </div>
     </header>

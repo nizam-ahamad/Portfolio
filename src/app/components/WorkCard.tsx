@@ -33,9 +33,15 @@ export function WorkCard({ project, index = 0 }: { project: Project; index?: num
           y.set(e.clientY - rect.top)
         }}
       >
-        <div className={cx('relative overflow-hidden rounded-image', project.size === 'large' ? 'aspect-[16/10]' : 'aspect-[4/5] md:aspect-[4/4.6]')} style={{ background: project.tint }}>
+        <div className={cx('relative overflow-hidden rounded-image', project.size === 'large' ? 'aspect-[16/10]' : 'aspect-[4/3] md:aspect-[16/11]')} style={{ background: project.tint }}>
           <div className="absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]">
-            <Parallax src={project.cover} alt={project.title} className="size-full" strength={6} />
+            <Parallax
+              src={project.cover}
+              alt={project.title}
+              className="size-full"
+              strength={project.size === 'small' ? 0 : 6}
+              fit={project.size === 'small' ? 'contain' : 'cover'}
+            />
           </div>
           <motion.span
             aria-hidden

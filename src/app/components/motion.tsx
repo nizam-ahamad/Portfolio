@@ -41,13 +41,20 @@ export function Reveal({ children, delay = 0, className, y = 24 }: { children: R
 }
 
 /** An image that drifts slightly slower than the page while it scrolls past. */
-export function Parallax({ src, alt, className, strength = 8 }: { src: string; alt: string; className?: string; strength?: number }) {
+export function Parallax({ src, alt, className, strength = 8, fit = 'cover' }: { src: string; alt: string; className?: string; strength?: number; fit?: 'cover' | 'contain' }) {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], [`-${strength}%`, `${strength}%`])
+  if (fit === 'contain') {
+    return (
+      <div ref={ref} className={cx('image-frame relative', className)}>
+        <img src={src} alt={alt} className="absolute inset-0 size-full object-contain p-[4%]" loading="lazy" />
+      </div>
+    )
+  }
   return (
     <div ref={ref} className={cx('image-frame relative', className)}>
-      <motion.img src={src} alt={alt} style={{ y }} className="absolute inset-0 size-full scale-[1.12] object-cover" loading="lazy" />
+      <motion.img src={src} alt={alt} style={{ y }} className="absolute inset-x-0 -top-[6%] h-[112%] w-full object-cover" loading="lazy" />
     </div>
   )
 }

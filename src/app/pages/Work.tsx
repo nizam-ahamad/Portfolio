@@ -52,12 +52,26 @@ export function Work() {
                 <dd className="mt-1 text-fg">{value}</dd>
               </div>
             ))}
+            {project.demo && (
+              <div className="border-t border-line pt-3">
+                <dt className="text-muted">Live</dt>
+                <dd className="mt-1">
+                  <a href={project.demo} target="_blank" rel="noreferrer" className="link-draw inline-flex items-center gap-1 font-medium">
+                    Visit the site
+                    <ArrowUpRight className="size-4" />
+                  </a>
+                </dd>
+              </div>
+            )}
             {project.link && (
               <div className="border-t border-line pt-3">
-                <a href={project.link} className="link-draw inline-flex items-center gap-1 font-medium">
-                  Visit the site
-                  <ArrowUpRight className="size-4" />
-                </a>
+                <dt className="text-muted">Code</dt>
+                <dd className="mt-1">
+                  <a href={project.link} target="_blank" rel="noreferrer" className="link-draw inline-flex items-center gap-1 font-medium">
+                    View the source
+                    <ArrowUpRight className="size-4" />
+                  </a>
+                </dd>
               </div>
             )}
           </dl>
@@ -71,18 +85,26 @@ export function Work() {
         </div>
       </div>
 
-      <div className="mt-16 grid gap-6 md:grid-cols-2">
-        <Reveal>
-          <div className="image-frame aspect-[4/3] rounded-image" style={{ background: project.tint }}>
-            <img src={project.cover} alt="" className="size-full object-cover" style={{ transform: 'scale(1.6)', transformOrigin: '30% 40%' }} />
+      {project.detail ? (
+        <Reveal className="mt-16">
+          <div className="image-frame aspect-[16/10] rounded-image sm:aspect-[16/9]" style={{ background: project.tint }}>
+            <img src={project.detail} alt={`${project.title} interface`} className="size-full object-cover" />
           </div>
         </Reveal>
-        <Reveal delay={0.1}>
-          <div className="image-frame aspect-[4/3] rounded-image" style={{ background: project.tint }}>
-            <img src={project.cover} alt="" className="size-full object-cover" style={{ transform: 'scale(2.2)', transformOrigin: '70% 65%' }} />
-          </div>
-        </Reveal>
-      </div>
+      ) : (
+        <div className="mt-16 grid gap-6 md:grid-cols-2">
+          <Reveal>
+            <div className="image-frame aspect-[4/3] rounded-image" style={{ background: project.tint }}>
+              <img src={project.cover} alt="" className="size-full object-cover" style={{ transform: 'scale(1.6)', transformOrigin: '30% 40%' }} />
+            </div>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="image-frame aspect-[4/3] rounded-image" style={{ background: project.tint }}>
+              <img src={project.cover} alt="" className="size-full object-cover" style={{ transform: 'scale(2.2)', transformOrigin: '70% 65%' }} />
+            </div>
+          </Reveal>
+        </div>
+      )}
 
       <Link to={`/work/${next.slug}`} className="group mt-32 block border-t border-line pt-10">
         <p className="text-[14px] text-muted">Next project</p>

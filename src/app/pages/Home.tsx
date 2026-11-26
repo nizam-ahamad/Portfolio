@@ -3,8 +3,8 @@ import { ArrowUpRight, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 
-import { projects, services, site, testimonials } from '../../data/site'
-import { Lines, Magnetic, Parallax, Reveal } from '../components/motion'
+import { projects, services, site } from '../../data/site'
+import { Lines, Parallax, Reveal } from '../components/motion'
 import { WorkCard } from '../components/WorkCard'
 import { cx } from '../lib/cx'
 
@@ -48,7 +48,9 @@ export function Home() {
       <section id="work" className="mx-auto max-w-[1400px] scroll-mt-20 px-5 pt-24 sm:px-8 sm:pt-32">
         <div className="flex items-end justify-between">
           <Lines as="h2" className="font-display text-[44px] sm:text-[64px]" lines={['Selected work']} />
-          <Reveal className="hidden text-[14px] text-muted sm:block">{projects.length} projects, 2024 to now</Reveal>
+          <Reveal className="hidden text-[14px] text-muted sm:block">
+            {projects.length === 1 ? 'One project, so far' : `${projects.length} projects`}
+          </Reveal>
         </div>
         <div className="mt-12 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:gap-x-8 lg:gap-y-20">
           {projects.map((p, i) => (
@@ -67,13 +69,13 @@ export function Home() {
             <Lines
               as="h2"
               className="font-display text-balance text-[40px] sm:text-[56px] lg:text-[64px]"
-              lines={['I make the thing', 'and the thing', 'around the thing']}
+              lines={['I build the whole', 'thing, from the', 'database to the pixel']}
             />
             <Reveal delay={0.2} className="mt-8 max-w-xl text-pretty text-[17px] leading-relaxed text-muted">
               <p>
-                Brands need products, products need websites, and websites need someone who cares about the last pixel and the first impression equally. I have spent ten years learning to do all three well, so clients do not have to explain their idea three times.
+                I work across the stack: React interfaces, Node APIs, Python services and the storage layer between them. The parts users never see but always feel — fast previews, honest error states, a file that arrives intact — are the ones I care about most.
               </p>
-              <p className="mt-4">I work independently, usually with one or two clients at a time, from a studio in {site.location}.</p>
+              <p className="mt-4">I am a computer science undergraduate, and I built CloudGuard, a storage platform that scans every upload for malware before it is saved. It is live at cloudguard.site.</p>
             </Reveal>
             <Reveal delay={0.3} className="mt-8">
               <Link to="/about" className="link-draw inline-flex items-center gap-1.5 text-[15px] font-medium">
@@ -98,10 +100,6 @@ export function Home() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="mx-auto max-w-[1400px] px-5 pt-32 sm:px-8 sm:pt-44">
-        <Testimonials />
-      </section>
     </>
   )
 }
@@ -152,37 +150,3 @@ function Services() {
   )
 }
 
-function Testimonials() {
-  const [index, setIndex] = useState(0)
-  const t = testimonials[index]
-  return (
-    <div className="rounded-[32px] bg-fg px-6 py-14 text-bg sm:px-14 sm:py-20">
-      <div className="mx-auto max-w-3xl">
-        <AnimatePresence mode="wait">
-          <motion.blockquote key={index} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.4, ease }}>
-            <p className="font-display text-balance text-[30px] leading-[1.1] sm:text-[44px]">“{t.quote}”</p>
-            <footer className="mt-8 text-[15px] text-bg/60">
-              <span className="text-bg">{t.name}</span>, {t.role}
-            </footer>
-          </motion.blockquote>
-        </AnimatePresence>
-        <div className="mt-10 flex items-center gap-2">
-          {testimonials.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              aria-label={`Testimonial ${i + 1}`}
-              onClick={() => setIndex(i)}
-              className={cx('h-1.5 rounded-[3px] transition-all duration-500', i === index ? 'w-10 bg-bg' : 'w-4 bg-bg/30 hover:bg-bg/50')}
-            />
-          ))}
-          <Magnetic className="ml-auto">
-            <button type="button" onClick={() => setIndex((index + 1) % testimonials.length)} className="grid size-12 place-items-center rounded-[14px] border border-bg/20 transition-colors hover:bg-bg hover:text-fg" aria-label="Next">
-              <ArrowUpRight className="size-4 rotate-45" />
-            </button>
-          </Magnetic>
-        </div>
-      </div>
-    </div>
-  )
-}

@@ -3,10 +3,12 @@ import { ArrowUpRight } from 'lucide-react'
 import { experience, site } from '../../data/site'
 import { Lines, Parallax, Reveal } from '../components/motion'
 
+const toolkit = ['JavaScript', 'TypeScript', 'React', 'Node.js', 'Express', 'Python', 'FastAPI', 'MongoDB', 'S3', 'Tailwind CSS', 'C#']
+
 export function About() {
   return (
     <article className="mx-auto max-w-[1400px] px-5 pt-28 sm:px-8 sm:pt-36">
-      <Lines as="h1" className="font-display text-balance text-[clamp(44px,7.5vw,112px)]" lines={['Designer, developer,', 'occasional typographer']} />
+      <Lines as="h1" className="font-display text-balance text-[clamp(44px,7.5vw,112px)]" lines={['Full-stack developer,', 'final-year CS student']} />
       <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-24">
         <Reveal>
           <Parallax src="/images/portrait.jpg" alt={site.name} className="aspect-[3/4] rounded-image" strength={6} />
@@ -23,16 +25,20 @@ export function About() {
         </Reveal>
         <div>
           <Reveal className="text-pretty text-[19px] leading-relaxed sm:text-[22px]">
-            <p>
-              I started out drawing letters, ended up writing code, and spent the years in between learning that the two are the same job: deciding what matters and making it clear.
-            </p>
+            <p>I build web applications end to end: the interface people use, the API behind it, and the storage and analysis services underneath.</p>
           </Reveal>
           <Reveal delay={0.1} className="mt-8 flex flex-col gap-5 text-[17px] leading-relaxed text-muted">
             <p>
-              I have worked in-house, led a team, and for the last five years worked independently with founders, product teams and a few hotels. The common thread is projects where design and build are not separate phases, and where somebody has to care about both.
+              Most of what I know came from building CloudGuard, a secure storage platform that checks every upload for malware before it is saved. It is live at cloudguard.site, which is a different kind of education. It taught me more about file systems, streaming and where to draw a service boundary than any course has.
             </p>
             <p>
-              I like short feedback loops, real content, and launching things before they are perfect. I dislike decks about decks. When I am not working I am usually cycling somewhere hilly or printing something by hand.
+              The rest of my work follows the same thread from different angles: RelayLess streams files between browsers without a server in the middle, CopyPaste rebuilds a PHP app on Node, and a small ASP.NET Core API compares caching strategies. Everything is on GitHub, including the experiments that did not become case studies.
+            </p>
+            <p>
+              I am in the fourth and final year of a B.Tech in computer science, graduating in 2027, still early enough in this to be curious about everything. I care about small feedback loops, readable code and interfaces that stay calm while the system underneath does something difficult.
+            </p>
+            <p>
+              Right now I am looking for a full-time role or internship on a team that ships real software, where I can keep working across the stack.
             </p>
           </Reveal>
 
@@ -51,17 +57,23 @@ export function About() {
             </ol>
           </Reveal>
 
-          <Reveal delay={0.2} className="mt-16 grid grid-cols-3 gap-6">
-            {[
-              ['10', 'years'],
-              ['64', 'projects shipped'],
-              ['3', 'awards I mention'],
-            ].map(([value, label]) => (
-              <div key={label}>
-                <p className="font-display text-[52px] leading-none sm:text-[72px]">{value}</p>
-                <p className="mt-2 text-[14px] text-muted">{label}</p>
-              </div>
-            ))}
+          <Reveal delay={0.18} className="mt-16">
+            <h2 className="text-[14px] text-muted">Education</h2>
+            <div className="mt-4 border-y border-line py-5">
+              <p className="text-[16px] font-medium">B.Tech in Computer Science</p>
+              <p className="mt-1 text-[14.5px] text-muted">Fourth and final year · Graduating 2027 · Ghaziabad</p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.2} className="mt-16">
+            <h2 className="text-[14px] text-muted">Toolkit</h2>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {toolkit.map((tool) => (
+                <li key={tool} className="rounded-[10px] border border-line px-3 py-1.5 text-[13.5px] text-muted">
+                  {tool}
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </div>
       </div>
