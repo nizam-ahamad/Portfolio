@@ -16,7 +16,7 @@ export function Footer() {
             <Magnetic>
               <a
                 href={site.email ? `mailto:${site.email}` : site.socials[0]?.href ?? '#contact'}
-                className="inline-flex h-14 items-center gap-2 rounded-[16px] bg-fg px-7 text-[16px] font-medium text-bg transition-colors hover:bg-[#2b2925]"
+                className="inline-flex h-14 items-center gap-2 rounded-[16px] bg-fg px-7 text-[16px] font-medium text-bg transition-colors hover:bg-fg/85"
               >
                 {site.email || 'Find me on GitHub'}
                 <ArrowUpRight className="size-4" />

@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router'
 
 import { site } from '../../data/site'
 import { cx } from '../lib/cx'
+import { ThemeToggle } from './ThemeToggle'
 
 export function useLocalTime() {
   const [time, setTime] = useState('')
@@ -47,7 +48,7 @@ export function Nav() {
         <Link to="/" className="text-[15px] font-medium">
           {site.name}
         </Link>
-        <nav className="flex items-center gap-6">
+        <nav className="flex items-center gap-4 sm:gap-6">
           {link('/#work', 'Work')}
           {link('/about', 'About')}
           <a href={site.email ? `mailto:${site.email}` : site.socials[0]?.href ?? '/#contact'} className="link-draw text-[14px] text-muted transition-colors hover:text-fg">
@@ -58,6 +59,7 @@ export function Nav() {
               {site.location} {time}
             </span>
           )}
+          <ThemeToggle />
         </nav>
       </div>
     </header>

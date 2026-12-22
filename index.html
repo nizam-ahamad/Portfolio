@@ -3,8 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f2efe9" />
+    <script>
+      // Apply the saved (or system) theme before first paint.
+      try {
+        const stored = localStorage.getItem('theme')
+        const dark = stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        if (dark) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111110')
+      } catch {}
+    </script>
     <title>Nizam Ahamad — Full-stack developer</title>
     <meta name="description" content="Final-year computer science student and full-stack developer. React, Node and Python, with a focus on cloud storage and the details users never see." />
     <link rel="canonical" href="https://my-portfolio-nt79zh.freebuff.site/" />

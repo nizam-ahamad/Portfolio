@@ -42,6 +42,20 @@
   }
 }
 
+/* Dark theme: same tokens, inverted. Toggled via data-theme on <html>. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #111110;
+  --color-surface: #191816;
+  --color-surface-2: #24221f;
+  --color-line: #2e2c28;
+  --color-line-strong: #47443d;
+  --color-fg: #f2efe9;
+  --color-muted: #a9a49a;
+  --color-faint: #7d786f;
+  --color-accent: #7f88ff;
+}
+
 @layer base {
   *,
   *::before,
@@ -58,6 +72,7 @@
     background: var(--color-bg);
     color-scheme: light;
     overscroll-behavior-y: none;
+    transition: background-color 0.3s ease;
   }
   body {
     background: var(--color-bg);
@@ -69,6 +84,7 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
   button,
   input,
@@ -145,4 +161,9 @@
   opacity: 0.22;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.3 0 0 0 0 0.3 0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+:root[data-theme='dark'] .grain {
+  mix-blend-mode: soft-light;
+  opacity: 0.35;
 }
